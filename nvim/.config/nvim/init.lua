@@ -9,7 +9,7 @@ require('core.keymaps')
 -- Plugins
 require('plugins')
 
-vim.cmd [[colorscheme moonfly]]
+require('plugins.modus')
 
 require('plugins.fzf')
 require('plugins.treesitter')

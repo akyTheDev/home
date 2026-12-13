@@ -7,7 +7,7 @@ vim.pack.add({
 	'https://github.com/esmuellert/codediff.nvim',
 	'https://github.com/goolord/alpha-nvim',
 	{ src = 'https://github.com/saghen/blink.cmp',          version = vim.version.range('1.x') },
-	{ src = "https://github.com/bluz71/vim-moonfly-colors", name = "moonfly" },
+	'https://github.com/miikanissi/modus-themes.nvim',
 	{ src = 'https://github.com/nvim-lua/plenary.nvim',     type = 'start' },
 	{ src = 'https://github.com/ThePrimeagen/harpoon',      branch = 'harpoon2' },
 	'https://github.com/windwp/nvim-autopairs',

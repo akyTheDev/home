@@ -13,10 +13,6 @@
       "rev": "76ff1b13f0bcba655dca85cea1ef0df877a53c0f",
       "src": "https://github.com/esmuellert/codediff.nvim"
     },
-    "copilot.lua": {
-      "rev": "7df55b20b5b653941f0bcff87e559cabb6fafeb0",
-      "src": "https://github.com/zbirenbaum/copilot.lua"
-    },
     "fzf-lua": {
       "rev": "ca139b8fec043057038c69ce2b34cf4b8b83746e",
       "src": "https://github.com/ibhagwan/fzf-lua"
@@ -30,13 +26,9 @@
       "src": "https://github.com/akyTheDev/iz.nvim",
       "version": ">=0.0.0"
     },
-    "lazygit.nvim": {
-      "rev": "a04ad0dbc725134edbee3a5eea29290976695357",
-      "src": "https://github.com/kdheepak/lazygit.nvim"
-    },
-    "moonfly": {
-      "rev": "4ed07bc0c6083cdd547c63f5c245e02c068b0c45",
-      "src": "https://github.com/bluz71/vim-moonfly-colors"
+    "modus-themes.nvim": {
+      "rev": "15ffb5ab6a12f72ee1e8393fe5810d5317da2d3e",
+      "src": "https://github.com/miikanissi/modus-themes.nvim"
     },
     "neoscroll.nvim": {
       "rev": "c8d29979cb0cb3a2437a8e0ae683fd82f340d3b8",
