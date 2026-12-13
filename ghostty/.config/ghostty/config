@@ -23,9 +23,6 @@ mouse-hide-while-typing = true
 # Option acts as Alt in tmux and nvim
 macos-option-as-alt = left
 
-# Always attach to the "main" tmux session
-command = /opt/homebrew/bin/tmux new-session -A -s main
-
 # Tabs and splits are handled by tmux
 keybind = super+t=unbind
 keybind = super+d=unbind
