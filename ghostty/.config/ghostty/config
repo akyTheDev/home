@@ -1,38 +1,32 @@
-theme = moonfly
+theme = Modus Vivendi Tinted
 
+# Window
 window-padding-x = 6
 window-padding-y = 6
-
 macos-titlebar-style = transparent
-
-# Pencere yeniden boyutlandırılırken ekranda beliren o çirkin sayısal overlay'i kapatır
 resize-overlay = never
+confirm-close-surface = false
+quit-after-last-window-closed = true
 
-# ── 2. Yazı Tipi ve Inlay Hint Optimizasyonları ──
+# Font
 font-family = "JetBrainsMono Nerd Font"
 font-size = 13
-font-feature = "calt"
-font-feature = "liga"
 
-# İnce yazıların terminalde soluk kalmasını engellemek için hafifçe kalınlaştırır (FREETYPE LIGHT HINTING)
-font-synthetic-style = bold,italic
-
-# ── 3. İmleç (Cursor) Ayarları ──
+# Cursor (zsh vi mode sets block/beam itself)
 cursor-style = block
 cursor-style-blink = false
 adjust-cursor-thickness = 150%
+shell-integration-features = no-cursor
 
-# Kod yazarken mouse imlecini gizler, dikkatin dağılmaz
 mouse-hide-while-typing = true
 
-# Ghostty'nin kendi yerleşik sekmelerini ve bölmelerini KISAYOLLARLA EZİYORUZ.
-# Böylece yanlışlıkla Ghostty sekmesi açıp TMUX ile çakışma yaşamazsın.
+# Option acts as Alt in tmux and nvim
+macos-option-as-alt = left
+
+# Always attach to the "main" tmux session
+command = /opt/homebrew/bin/tmux new-session -A -s main
+
+# Tabs and splits are handled by tmux
 keybind = super+t=unbind
 keybind = super+d=unbind
 keybind = super+w=unbind
-
-# macOS'teki Option tuşunun TMUX/Neovim içinde "Alt" tuşu (Meta Key) gibi davranmasını sağlar
-macos-option-as-alt = left
-
-# Terminalden çıkarken veya pencereyi kapatırken "Emin misiniz?" diye sormasın
-confirm-close-surface = false
