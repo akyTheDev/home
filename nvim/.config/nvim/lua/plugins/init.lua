@@ -4,7 +4,6 @@ vim.pack.add({
 	'https://github.com/neovim/nvim-lspconfig',
 	'https://github.com/karb94/neoscroll.nvim',
 	'https://github.com/stevearc/oil.nvim',
-	'https://github.com/kdheepak/lazygit.nvim',
 	'https://github.com/esmuellert/codediff.nvim',
 	'https://github.com/goolord/alpha-nvim',
 	{ src = 'https://github.com/saghen/blink.cmp',          version = vim.version.range('1.x') },

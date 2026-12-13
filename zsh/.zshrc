@@ -1,85 +1,119 @@
-export ZSH="$HOME/.oh-my-zsh"
-export PATH="/usr/local/go/bin:$(go env GOPATH)/bin:$PATH"
-
-zstyle ':omz:update' mode reminder
-zstyle ':omz:update' frequency 13
-ZSH_THEME="gnzh"
-
-CASE_SENSITIVE="true"
-
+# Environment
 export LANG=en_US.UTF-8
+export EDITOR=nvim
+export VISUAL=nvim
 
-plugins=(git)
+# Drop duplicate entries from PATH automatically
+typeset -U path
+path=(
+  $HOME/.local/bin
+  $HOME/go/bin
+  /usr/local/go/bin
+  $path
+)
 
-export EDITOR='nvim'
-
-HIST_STAMPS="mm/dd/yyyy"
-
-# Keep completion cache out of $HOME
-[[ -d $HOME/.cache/zsh ]] || mkdir -p $HOME/.cache/zsh
-ZSH_COMPDUMP="$HOME/.cache/zsh/zcompdump-$ZSH_VERSION"
-
-source $ZSH/oh-my-zsh.sh
-
-eval "$(zoxide init zsh)"
-
-# History settings
+# History
 HISTFILE=$HOME/.zhistory
-SAVEHIST=1000
-HISTSIZE=999
-setopt share_history
-setopt hist_expire_dups_first
-setopt hist_ignore_dups
-setopt hist_verify
+HISTSIZE=100000
+SAVEHIST=100000
+setopt extended_history       # save timestamps
+setopt share_history          # share history across open shells
+setopt hist_ignore_all_dups   # drop older duplicates of a command
+setopt hist_ignore_space      # don't save commands starting with a space
+setopt hist_reduce_blanks
+setopt hist_verify            # show !! expansions before running
 
-# Bind keys
-bindkey '^[[A' history-search-backward
-bindkey '^[[B' history-search-forward
+# Options
+setopt auto_cd                # type a dir name to cd into it
+setopt auto_pushd pushd_ignore_dups pushd_silent  # cd -<TAB> lists recent dirs
+setopt interactive_comments   # allow # comments on the command line
+setopt no_beep
 
-# Aliases
-alias cd="z"
-alias ls="eza --icons=always"
-alias py="python"
+# Completion
+typeset -U fpath
+fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
 
-# Functions
-function venv {
-  source venv/bin/activate
+[[ -d $HOME/.cache/zsh ]] || mkdir -p $HOME/.cache/zsh
+autoload -Uz compinit
+compinit -d "$HOME/.cache/zsh/zcompdump-$ZSH_VERSION"
+
+zstyle ':completion:*' menu select
+zstyle ':completion:*' use-cache on
+zstyle ':completion:*' cache-path "$HOME/.cache/zsh/completion"
+
+# Key bindings (vi mode)
+bindkey -v
+KEYTIMEOUT=1   # switch to normal mode instantly on Esc
+
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey -M viins '^[[A' up-line-or-beginning-search
+bindkey -M viins '^[OA' up-line-or-beginning-search
+bindkey -M viins '^[[B' down-line-or-beginning-search
+bindkey -M viins '^[OB' down-line-or-beginning-search
+bindkey -M vicmd 'k' up-line-or-beginning-search
+bindkey -M vicmd 'j' down-line-or-beginning-search
+
+# Insert mode keeps a few emacs keys
+bindkey -M viins '^A' beginning-of-line
+bindkey -M viins '^E' end-of-line
+bindkey -M viins '^?' backward-delete-char   # backspace past where insert started
+bindkey -M viins '^H' backward-delete-char
+bindkey -M viins '^[[1;3C' forward-word      # Option+Right
+bindkey -M viins '^[[1;3D' backward-word     # Option+Left
+bindkey -M viins '^[[3~' delete-char         # Delete
+bindkey -M vicmd '^[[3~' delete-char
+bindkey -M viins '^[[Z' reverse-menu-complete  # Shift+Tab
+
+# Edit the command in nvim: v in normal mode, or Ctrl+X Ctrl+E
+autoload -Uz edit-command-line
+zle -N edit-command-line
+bindkey -M vicmd 'v' edit-command-line
+bindkey -M viins '^X^E' edit-command-line
+
+# hjkl in the completion menu
+zmodload zsh/complist
+bindkey -M menuselect 'h' vi-backward-char
+bindkey -M menuselect 'j' vi-down-line-or-history
+bindkey -M menuselect 'k' vi-up-line-or-history
+bindkey -M menuselect 'l' vi-forward-char
+
+# Block cursor in normal mode, beam in insert mode
+_vi_cursor() {
+  if [[ $KEYMAP == vicmd ]]; then
+    printf '\e[2 q'
+  else
+    printf '\e[6 q'
+  fi
 }
+autoload -Uz add-zle-hook-widget
+add-zle-hook-widget keymap-select _vi_cursor
+add-zle-hook-widget line-init _vi_cursor
 
-function exportEnv {
-  set -a
-  source "$1"
-  set +a
-}
+# Prompt
+eval "$(starship init zsh)"
 
+# Tools
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
 source <(fzf --zsh)
 
-source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-export NVM_DIR="$HOME/.nvm"
-  [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
-  [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
+eval "$(fnm env --use-on-cd --version-file-strategy=recursive --shell zsh)"
 
-# Dagster
-_dagster_tunnel() {
-  local env="$1"
-  local profile="$2"
-  local id
+eval "$(zoxide init zsh --cmd cd)"
 
-  export AWS_PROFILE="$profile"
+# Aliases
+alias ls='eza --icons=auto'
+alias ll='eza -l --git --icons=auto'
+alias la='eza -la --git --icons=auto'
+alias lt='eza --tree --level=2 --icons=auto'
+alias py='python3'
 
-  id="$(aws ec2 describe-instances --region eu-north-1 \
-    --filters "Name=tag:elasticbeanstalk:environment-name,Values=$env" \
-              "Name=instance-state-name,Values=running" \
-    --query 'Reservations[0].Instances[0].InstanceId' --output text)"
-  if [[ -z "$id" || "$id" == "None" ]]; then
-    echo "No running instance found for environment: $env" >&2
-    return 1
-  fi
-  echo "Tunneling to $id ($env) → localhost:3000 [profile: $profile]"
-  aws ssm start-session --region eu-north-1 --target "$id" \
-    --document-name AWS-StartPortForwardingSession \
-    --parameters '{"portNumber":["3000"],"localPortNumber":["3000"]}'
-}
+# Plugins
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
-alias dagster-staging='_dagster_tunnel dagster-staging datia'
+# Must stay last: it wraps every widget defined above
+source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
