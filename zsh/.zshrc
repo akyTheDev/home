@@ -11,13 +11,13 @@ export LANG=en_US.UTF-8
 
 plugins=(git)
 
-if [[ -n $SSH_CONNECTION ]]; then
-  export EDITOR='nvim'
-else
-  export EDITOR='nvim'
-fi
+export EDITOR='nvim'
 
 HIST_STAMPS="mm/dd/yyyy"
+
+# Keep completion cache out of $HOME
+[[ -d $HOME/.cache/zsh ]] || mkdir -p $HOME/.cache/zsh
+ZSH_COMPDUMP="$HOME/.cache/zsh/zcompdump-$ZSH_VERSION"
 
 source $ZSH/oh-my-zsh.sh
 
@@ -47,7 +47,9 @@ function venv {
 }
 
 function exportEnv {
-  export $(grep -v '^#' $1 | xargs)
+  set -a
+  source "$1"
+  set +a
 }
 
 source <(fzf --zsh)
