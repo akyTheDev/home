@@ -2,6 +2,33 @@
 vim.o.relativenumber = true
 vim.o.nu = true
 
+-- Global indentation defaults (spaces, 4-wide)
+vim.o.tabstop = 4
+vim.o.shiftwidth = 4
+vim.o.softtabstop = 4
+vim.o.expandtab = true
+
+-- Per-language indentation overrides
+vim.api.nvim_create_autocmd('FileType', {
+	group = vim.api.nvim_create_augroup('my.indent', { clear = true }),
+	callback = function(ev)
+		local ft = ev.match
+		if ft == 'go' then
+			-- gofmt requires real tabs; display them at width 4
+			vim.bo.expandtab = false
+			vim.bo.tabstop = 4
+			vim.bo.shiftwidth = 4
+			vim.bo.softtabstop = 4
+		elseif ft == 'javascript' or ft == 'javascriptreact'
+		    or ft == 'typescript' or ft == 'typescriptreact' then
+			vim.bo.expandtab = true
+			vim.bo.tabstop = 2
+			vim.bo.shiftwidth = 2
+			vim.bo.softtabstop = 2
+		end
+	end,
+})
+
 -- Case insensitive searching
 vim.o.ignorecase = true
 vim.o.smartcase = true

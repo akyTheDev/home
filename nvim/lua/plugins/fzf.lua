@@ -1,4 +1,11 @@
+local ignore_globs =
+"--glob=!node_modules --glob=!__pycache__ --glob=!.venv --glob=!venv --glob=!.pytest_cache --glob=!dist --glob=!build --glob=!target"
+
 require("fzf-lua").setup({
+	grep = {
+		rg_opts = "--column --line-number --no-heading --color=always --smart-case --max-columns=4096 " ..
+		    ignore_globs .. " -e",
+	},
 	keymap = {
 		builtin = {
 			["<C-d>"] = 'preview-page-down',

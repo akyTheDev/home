@@ -3,17 +3,14 @@ theme = moonfly
 window-padding-x = 6
 window-padding-y = 6
 
-fullscreen = non-native
-
-window-decoration = none
-macos-titlebar-style = hidden
+macos-titlebar-style = transparent
 
 # Pencere yeniden boyutlandırılırken ekranda beliren o çirkin sayısal overlay'i kapatır
 resize-overlay = never
 
 # ── 2. Yazı Tipi ve Inlay Hint Optimizasyonları ──
 font-family = "JetBrainsMono Nerd Font"
-font-size = 12
+font-size = 13
 font-feature = "calt"
 font-feature = "liga"
 

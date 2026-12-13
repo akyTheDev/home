@@ -12,4 +12,6 @@ vim.pack.add({
 	{ src = 'https://github.com/nvim-lua/plenary.nvim',     type = 'start' },
 	{ src = 'https://github.com/ThePrimeagen/harpoon',      branch = 'harpoon2' },
 	'https://github.com/windwp/nvim-autopairs',
+	'https://github.com/zbirenbaum/copilot.lua',
+	{ src = 'https://github.com/akyTheDev/iz.nvim',         version = vim.version.range('*') },
 })
