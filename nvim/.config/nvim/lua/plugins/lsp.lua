@@ -82,7 +82,7 @@ vim.lsp.enable({
     'gopls',
 })
 
--- Auto-format on save with project configs
+-- Per-client setup (formatting on save lives in conform.lua)
 vim.api.nvim_create_autocmd('LspAttach', {
     group = vim.api.nvim_create_augroup('my.lsp', { clear = true }),
     callback = function(ev)
@@ -97,17 +97,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
         if client.name == 'ts_ls' then
             client.server_capabilities.documentFormattingProvider = false
             client.server_capabilities.documentRangeFormattingProvider = false
-        end
-
-        if not client:supports_method('textDocument/willSaveWaitUntil')
-            and client:supports_method('textDocument/formatting') then
-            vim.api.nvim_create_autocmd('BufWritePre', {
-                group = vim.api.nvim_create_augroup('my.lsp.fmt', { clear = false }),
-                buffer = ev.buf,
-                callback = function()
-                    vim.lsp.buf.format({ bufnr = ev.buf, id = client.id, timeout_ms = 2000 })
-                end,
-            })
         end
     end,
 })

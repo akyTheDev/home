@@ -2,7 +2,7 @@ require('blink.cmp').setup({
 	keymap = {
 		preset = 'default',
 		['<CR>'] = { 'accept', 'fallback' },
-		-- Tab: önce snippet atlama, sonra normal tab
+		-- Tab jumps to the next snippet field, otherwise inserts a tab
 		['<Tab>'] = { 'snippet_forward', 'fallback' },
 	},
 

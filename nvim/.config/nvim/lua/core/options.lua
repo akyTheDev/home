@@ -39,8 +39,11 @@ vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
 -- Raise dialog if unsaved buffer
 vim.o.confirm = true
 
--- Snappy escape
+-- Time to finish a mapping like <leader>vca
 vim.o.timeoutlen = 1500
+
+-- Rounded borders on all floating windows (hover, diagnostics, ...)
+vim.o.winborder = 'rounded'
 
 -- Sign column always visible
 vim.o.signcolumn = 'yes'
@@ -64,5 +67,5 @@ vim.diagnostic.config({
 -- Highlight yanks
 vim.api.nvim_create_autocmd('TextYankPost', {
 	group = vim.api.nvim_create_augroup('highlight-yank', { clear = true }),
-	callback = function() vim.highlight.on_yank() end
+	callback = function() vim.hl.on_yank() end
 })

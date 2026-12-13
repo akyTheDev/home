@@ -111,6 +111,9 @@ alias la='eza -la --git --icons=auto'
 alias lt='eza --tree --level=2 --icons=auto'
 alias py='python3'
 
+# Remote servers don't know Ghostty/tmux terminfo
+alias ssh='TERM=xterm-256color ssh'
+
 # Plugins
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
