@@ -69,8 +69,6 @@ Where an icon set offers outline and filled variants, use them as a state pair, 
 <TabIcon variant="solid" />
 ```
 
-Whether and how the swap animates belongs to `better-motion`.
-
 ## Design at render size
 
 - Test every icon at the smallest size it renders, often `16px`. It must stay recognizable there.

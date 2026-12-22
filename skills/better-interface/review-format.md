@@ -40,7 +40,3 @@ End with one of two:
 - `Approve`: no `HIGH` findings remain. Any `MEDIUM` and `LOW` findings stay in the table as work to do.
 
 `Approve` covers only the domains the coverage table shows as inspected. Name every `Not reviewed` domain in the verdict line.
-
-## Change-scoped reviews
-
-When `interface-review` hands the review back, use its `## Review output format`. It adds the scope block, a `Status` column and the pre-existing section to the sections above.

@@ -4,7 +4,7 @@
 
 ## prefers-reduced-motion
 
-Wrap animations in `@media (prefers-reduced-motion: no-preference)`, so users who asked for reduced motion get the static version without an override per animation. The fallback recipe is `better-motion`'s.
+Wrap animations in `@media (prefers-reduced-motion: no-preference)`, so users who asked for reduced motion get the static version without an override per animation.
 
 ### What to gate vs keep
 

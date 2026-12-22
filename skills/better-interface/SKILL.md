@@ -1,15 +1,15 @@
 ---
 name: better-interface
-description: Reviews a screen, flow or whole interface across accessibility, layout, writing, typography, color, UI polish and motion, and returns one ranked report.
+description: Reviews a screen, flow or whole interface across accessibility, layout, writing, typography, color and UI polish, and returns one ranked report.
 ---
 
 # Interface
 
 This skill runs a cross-discipline review. It routes the interface to each `better-*` skill, collects their evidence and consolidates one ranked verdict.
 
-Orchestration is all it owns. Accessibility rules belong to `better-accessibility`, structure to `better-layout`, copy to `better-writing`, type to `better-typography`, color to `better-colors`, visual polish to `better-ui` and motion to `better-motion`.
+Orchestration is all it owns. Accessibility rules belong to `better-accessibility`, structure to `better-layout`, copy to `better-writing`, type to `better-typography`, color to `better-colors` and visual polish to `better-ui`.
 
-Change-scoped review of uncommitted work, branches and pull requests belongs to `interface-review`.
+Change-scoped review of uncommitted work, branches and pull requests is out of scope.
 
 ## Evidence, not taste
 
@@ -25,11 +25,9 @@ Cover all of it in every domain, including the empty, loading, error and narrow-
 
 When the scope is too large to inspect credibly, narrow it to one complete flow. Take the one the request centers on, or failing that the entry path every user must pass through. State the boundary and what it excluded. Never imply uninspected surfaces were reviewed.
 
-## 2. Send a change to `interface-review`
+## 2. Ask for a screen when given a change
 
-A request naming a branch, pull request, commit range or uncommitted changes is a change review. Say so and ask the user to run `interface-review`, which is user-invoked and cannot be started from here. Never resolve a change scope yourself, because a guessed diff gives the report a scope nobody can check.
-
-When `interface-review` hands a review back, apply everything below to it. The cap and the verdict cover `Introduced` and `Regression` findings only, so a change whose only findings are `Pre-existing` is an `Approve`.
+A request naming a branch, pull request, commit range or uncommitted changes is a change review, which this skill does not do. Say so and ask which screen or flow to review instead. Never resolve a change scope yourself, because a guessed diff gives the report a scope nobody can check.
 
 ## 3. Recon before judgment
 
@@ -49,7 +47,6 @@ Load every owning skill below and complete each domain review before consolidati
 4. `better-typography`
 5. `better-colors`
 6. `better-ui`
-7. `better-motion`
 
 From each, take its principles, its references and its verification checks. Its severity ladder and its format are for standalone use; the ones in this file replace them.
 
