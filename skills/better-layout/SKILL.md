@@ -7,7 +7,7 @@ description: Sets grouping, alignment, reading order, responsive structure and r
 
 This skill sets grouping, alignment, spacing and responsive structure. It then stress-tests that structure by resizing it, translating it and mirroring it for RTL.
 
-Hit areas and focus behavior belong to `better-accessibility`. Radius and shadows belong to `better-ui`, and animation to `better-motion`. Line length, text spacing and truncation mechanics belong to `better-typography`. The words themselves belong to `better-writing`.
+Hit areas and focus behavior belong to `better-accessibility`. Radius and shadows belong to `better-ui`. Animation is out of scope. Line length, text spacing and truncation mechanics belong to `better-typography`. The words themselves belong to `better-writing`.
 
 ## Show the failure, not the difference
 
